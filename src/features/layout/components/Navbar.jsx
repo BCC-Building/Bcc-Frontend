@@ -721,7 +721,6 @@ export default function Navbar() {
             />
             <div className="nb-logo-text">
               <span className="nb-logo-name">BCC Consulting</span>
-              <span className="nb-logo-addr" style={{ display: 'block', color: 'rgba(255,255,255,.5)', fontSize: 10 }}>Pvt. Ltd.</span>
             </div>
           </Link>
           <button className="nb-drawer-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={20} aria-hidden="true" /></button>

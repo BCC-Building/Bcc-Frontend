@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { CircleCheck, CircleX, Phone } from 'lucide-react';
-import { publicAPI } from '../api/endpoints'; // 👈 ADD THIS IMPORT
+import { publicAPI } from '../api/endpoints'; 
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -13,15 +13,15 @@ export default function Contact() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);        // 👈 NEW
-  const [error, setError] = useState('');               // 👈 NEW
+  const [loading, setLoading] = useState(false);       
+  const [error, setError] = useState('');               
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // 👇 UPDATED SUBMIT HANDLER
+  //  UPDATED SUBMIT HANDLER
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -153,7 +153,7 @@ export default function Contact() {
             {
               icon: 'bi-telephone-fill',
               title: 'Call Us',
-              sub: 'Mon - Sat: 9:00 AM - 7:00 PM',
+              sub: 'Mon - Sat: 9:00 AM - 6:00 PM',
               color: 'bg-primary',
               phoneHref: 'tel:+918057540906',
               ariaLabel: 'Call us',
@@ -177,10 +177,10 @@ export default function Contact() {
             {
               icon: 'bi-clock-fill',
               title: 'Business Hours',
-              text: 'Mon - Sat: 9:00 AM - 7:00 PM',
+              text: 'Mon - Sat: 9:00 AM - 6:00 PM',
               sub: 'Sunday: Closed',
               color: 'bg-info',
-              ariaLabel: 'Business hours: Monday to Saturday, 9 AM to 7 PM, Sunday closed',
+              ariaLabel: 'Business hours: Monday to Saturday, 9 AM to 6 PM, Sunday closed',
             },
           ].map((item, index) => (
             <motion.div

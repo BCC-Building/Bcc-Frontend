@@ -155,17 +155,6 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="footer-dev-card">
-              <p>Designed &amp; Developed by</p>
-              <a
-                href="https://portfolio-nadeem-ali.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-code-slash" aria-hidden="true"/>
-                Nadeem Ali
-              </a>
-            </div>
           </div>
         </div>
 
@@ -177,11 +166,23 @@ export default function Footer() {
           <p className="footer-copy">
             © {currentYear} <strong>Building Creators And Consulting.</strong> All Rights Reserved.
           </p>
-          <nav aria-label="Legal links" className="footer-legal">
-            <Link to="/privacy-policy">Privacy Policy</Link>
-            <span aria-hidden="true">|</span>
-            <Link to="/terms-of-service">Terms of Service</Link>
-          </nav>
+          <div className="footer-legal-group">
+            <nav aria-label="Legal links" className="footer-legal">
+              <Link to="/privacy-policy">Privacy Policy</Link>
+              <span aria-hidden="true">|</span>
+              <Link to="/terms-of-service">Terms of Service</Link>
+            </nav>
+            <span className="footer-developer-credit">
+              Designed &amp; Developed by{' '}
+              <a
+                href="https://portfolio-nadeem-ali.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nadeem Ali
+              </a>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -463,35 +464,6 @@ export default function Footer() {
           transform: translateY(-2px);
         }
 
-        .footer-dev-card {
-          padding: 14px 16px;
-          border-radius: 12px;
-          background: rgba(19,27,47,0.04);
-          border: 1px solid rgba(19,27,47,0.1);
-        }
-
-        .footer-dev-card p {
-          font-size: 10px;
-          color: #64748b;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
-          margin: 0 0 6px;
-          font-weight: 500;
-        }
-
-        .footer-dev-card a {
-          font-size: 13px;
-          font-weight: 600;
-          color: #2563eb;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          transition: color 0.2s ease;
-        }
-
-        .footer-dev-card a:hover { color: #2563eb; }
-
         .footer-divider {
           height: 1px;
           background: rgba(19,27,47,0.12);
@@ -531,10 +503,29 @@ export default function Footer() {
           font-weight: 500;
         }
 
+        .footer-developer-credit {
+          margin-top: 6px;
+          font-size: 10px;
+          white-space: nowrap;
+        }
+
+        .footer-developer-credit a {
+          color: #2563eb;
+          text-decoration: none;
+        }
+
+        .footer-developer-credit a:hover { text-decoration: underline; }
+
         .footer-legal {
           display: flex;
           align-items: center;
           gap: 10px;
+        }
+
+        .footer-legal-group {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
         }
 
         .footer-legal a {
@@ -595,6 +586,7 @@ export default function Footer() {
             flex-direction: column;
             text-align: center;
           }
+          .footer-legal-group { align-items: center; }
           .footer-divider { margin: 0 20px; }
         }
       `}</style>
