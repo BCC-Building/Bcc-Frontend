@@ -431,7 +431,7 @@ export default function CareersPage() {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'linear-gradient(90deg, rgba(5,10,25,0.92) 0%, rgba(10,20,40,0.78) 48%, rgba(10,20,40,0.2) 100%)',
+            background: 'linear-gradient(90deg, rgba(5,10,25,0.68) 0%, rgba(10,20,40,0.52) 48%, rgba(10,20,40,0.16) 100%)',
           }} />
         </div>
 

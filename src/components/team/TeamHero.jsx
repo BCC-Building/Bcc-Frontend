@@ -79,9 +79,9 @@ export default function TeamHero() {
         .team-hero__overlay {
           background: linear-gradient(
             90deg,
-            rgba(9, 17, 28, 0.94) 0%,
-            rgba(9, 17, 28, 0.82) 42%,
-            rgba(9, 17, 28, 0.28) 100%
+            rgba(9, 17, 28, 0.68) 0%,
+            rgba(9, 17, 28, 0.52) 42%,
+            rgba(9, 17, 28, 0.2) 100%
           );
         }
         .team-hero__container {

@@ -59,8 +59,7 @@ const css = `
     position: absolute;
     inset: 0;
     z-index: 1;
-    background:
-      linear-gradient(90deg, rgba(4, 18, 42, 0.86) 0%, rgba(6, 30, 75, 0.72) 48%, rgba(6, 30, 75, 0.42) 100%);
+    background: var(--hero-overlay, linear-gradient(90deg, rgba(4, 18, 42, 0.86) 0%, rgba(6, 30, 75, 0.72) 48%, rgba(6, 30, 75, 0.42) 100%));
   }
 
   .hero-section-left {
@@ -256,6 +255,7 @@ export default function ReusableHeroSection({
   trustBadges = [],
   stats = [],
   animationDelay = 0,
+  overlayGradient = "",
 }) {
   return (
     <>
@@ -265,6 +265,7 @@ export default function ReusableHeroSection({
           className="hero-section-wrapper" 
           aria-label="Hero"
           style={{
+            "--hero-overlay": overlayGradient || undefined,
             background: backgroundImage
               ? `${backgroundGradient}, url('${backgroundImage}') center/cover no-repeat`
               : backgroundGradient,
