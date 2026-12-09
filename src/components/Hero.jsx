@@ -75,7 +75,7 @@ function TypingText({ texts, typeSpeed = 60, pauseDuration = 2000 }) {
       <span
         aria-hidden="true"
         style={{
-          borderRight: '3px solid #0a2f6c', // Navy blue cursor
+          borderRight: '3px solid #c9a84c',
           marginLeft: '4px',
           height: '0.8em',
           display: 'inline-block',
@@ -127,7 +127,7 @@ function StatCard({ stats }) {
           <div key={i} className="text-center">
             <div
               className="fw-bold"
-              style={{ fontSize: '1.2rem', color: '#7ab7ef' }} // Lighter navy for better contrast on dark bg
+              style={{ fontSize: '1.2rem', color: '#e2c06a' }}
             >
               {stat.value}{stat.suffix}
             </div>
@@ -146,19 +146,19 @@ function StatCard({ stats }) {
           style={{
             borderRadius: '50px',
             transition: 'all 0.3s ease',
-            backgroundColor: '#0a2f6c',
+            backgroundColor: '#1a2a5e',
             border: 'none',
             color: 'white',
           }}
           onMouseEnter={(e) => {
             e.target.style.transform = 'translateY(-2px)';
-            e.target.style.boxShadow = '0 8px 25px rgba(10, 47, 108, 0.4)';
-            e.target.style.backgroundColor = '#0c3b88';
+            e.target.style.boxShadow = '0 8px 25px rgba(26, 42, 94, 0.4)';
+            e.target.style.backgroundColor = '#111e47';
           }}
           onMouseLeave={(e) => {
             e.target.style.transform = 'translateY(0)';
             e.target.style.boxShadow = 'none';
-            e.target.style.backgroundColor = '#0a2f6c';
+            e.target.style.backgroundColor = '#1a2a5e';
           }}
         >
           Our Services
@@ -262,7 +262,7 @@ export default function Hero() {
               className="fw-semibold mb-3 d-inline-block"
               style={{
                 letterSpacing: '1px',
-                color: '#7ab7ef' // Navy blue accent
+                color: '#e2c06a'
               }}
             >
               Engineering. Infrastructure. Performance.
@@ -316,19 +316,19 @@ export default function Hero() {
                 style={{
                   borderRadius: '50px',
                   transition: 'all 0.3s ease',
-                  backgroundColor: '#0a2f6c',
+                  backgroundColor: '#1a2a5e',
                   border: 'none',
                   color: 'white',
                 }}
                 onMouseEnter={(e) => {
                   e.target.style.transform = 'translateY(-2px)';
-                  e.target.style.boxShadow = '0 8px 25px rgba(10, 47, 108, 0.4)';
-                  e.target.style.backgroundColor = '#0c3b88';
+                  e.target.style.boxShadow = '0 8px 25px rgba(26, 42, 94, 0.4)';
+                  e.target.style.backgroundColor = '#111e47';
                 }}
                 onMouseLeave={(e) => {
                   e.target.style.transform = 'translateY(0)';
                   e.target.style.boxShadow = 'none';
-                  e.target.style.backgroundColor = '#0a2f6c';
+                  e.target.style.backgroundColor = '#1a2a5e';
                 }}
               >
                 Request a Proposal

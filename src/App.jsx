@@ -46,7 +46,7 @@ const Layout = memo(({ children }) => {
   const isHomePage = location.pathname === '/';
 
   return (
-    <>
+    <div className="public-site">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -73,7 +73,7 @@ const Layout = memo(({ children }) => {
 
       <Footer />
       <WhatsAppButton />
-    </>
+    </div>
   );
 });
 

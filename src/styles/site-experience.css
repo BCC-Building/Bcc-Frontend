@@ -1,0 +1,126 @@
+.public-site {
+  --site-navy: #1a2a5e;
+  --site-navy-deep: #111e47;
+  --site-gold: #c9a84c;
+  --site-paper: #f7f8fb;
+  --site-ink: #17243b;
+  --site-muted: #5e6b80;
+  --site-border: rgba(26, 42, 94, 0.1);
+  color: var(--site-ink);
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(201, 168, 76, 0.045), transparent 30rem),
+    var(--site-paper);
+}
+
+.public-site main#main-content a:not([class]) {
+  color: var(--site-navy);
+}
+
+.public-site main#main-content a:not([class]):hover {
+  color: var(--site-gold);
+}
+
+.public-site :focus-visible {
+  outline: 3px solid var(--site-gold);
+  outline-offset: 3px;
+}
+
+.public-site .btn-primary,
+.public-site .btn-outline-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--site-navy);
+  --bs-btn-border-color: var(--site-navy);
+  --bs-btn-hover-color: var(--site-navy-deep);
+  --bs-btn-hover-bg: var(--site-gold);
+  --bs-btn-hover-border-color: var(--site-gold);
+  --bs-btn-active-bg: var(--site-navy-deep);
+  --bs-btn-active-border-color: var(--site-navy-deep);
+  border-radius: 0.65rem;
+  font-weight: 700;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.public-site .btn-primary:hover,
+.public-site .btn-outline-primary:hover {
+  transform: translateY(-2px);
+}
+
+.public-site .btn-outline-primary {
+  --bs-btn-color: var(--site-navy);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--site-navy);
+}
+
+.public-site .service-card,
+.public-site .page-card,
+.public-site .expert-card,
+.public-site .testimonial-card,
+.public-site .choose-card,
+.public-site .project-card,
+.public-site .contact-card,
+.public-site .feature-box,
+.public-site .card {
+  border-color: var(--site-border);
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(17, 30, 71, 0.07);
+}
+
+.public-site .service-card:hover,
+.public-site .page-card:hover,
+.public-site .expert-card:hover,
+.public-site .testimonial-card:hover,
+.public-site .choose-card:hover,
+.public-site .project-card:hover,
+.public-site .contact-card:hover,
+.public-site .feature-box:hover,
+.public-site .card:hover {
+  box-shadow: 0 18px 38px rgba(17, 30, 71, 0.12);
+}
+
+.public-site .service-card .icon-box {
+  color: var(--site-navy);
+}
+
+.public-site .why-choose-bcc h2 span {
+  color: var(--site-gold) !important;
+}
+
+.public-site a.text-purple-600 {
+  color: var(--site-navy);
+}
+
+.public-site a.text-purple-600:hover {
+  color: var(--site-gold);
+}
+
+.public-site .testimonial-card::before {
+  background: linear-gradient(90deg, var(--site-navy), var(--site-gold));
+}
+
+.public-site .hero h1,
+.public-site .bcc-hero h1,
+.public-site .hero-section-h1,
+.public-site .home-hero h1,
+.public-site .services-hero h1,
+.public-site .projects-hero h1,
+.public-site .team-hero h1,
+.public-site .gallery-hero h1,
+.public-site .blog-hero h1,
+.public-site .clients-hero h1 {
+  color: #fff;
+}
+
+.public-site .project-card img {
+  border-radius: 1rem 1rem 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-site *,
+  .public-site *::before,
+  .public-site *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,15 +1,14 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
-import logo from "../../../assets/img.webp";
 
 export default function WelcomePopup() {
   const location = useLocation();
   const [visible, setVisible] = useState(false);
   const [closing, setClosing] = useState(false);
   const showTimerRef = useRef(null);
-  const autoCloseTimerRef = useRef(null);
+  const closeTimerRef = useRef(null);
 
   // ─── Check if popup should show ──────────────────────────────────────────
   useEffect(() => {
@@ -40,60 +39,27 @@ export default function WelcomePopup() {
 
     return () => {
       if (showTimerRef.current) clearTimeout(showTimerRef.current);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
   }, [location.pathname]);
 
-  // ─── Auto-close after 10 seconds ──────────────────────────────────────────
-  useEffect(() => {
-    if (visible) {
-      autoCloseTimerRef.current = setTimeout(() => {
-        handleClose();
-      }, 10000);
-    }
-    return () => {
-      if (autoCloseTimerRef.current) clearTimeout(autoCloseTimerRef.current);
-    };
-  }, [visible]);
-
   const handleClose = useCallback(() => {
-    if (autoCloseTimerRef.current) {
-      clearTimeout(autoCloseTimerRef.current);
-      autoCloseTimerRef.current = null;
-    }
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     setClosing(true);
-    setTimeout(() => setVisible(false), 450);
+    closeTimerRef.current = setTimeout(() => setVisible(false), 300);
   }, []);
 
   if (!visible) return null;
 
   return (
     <>
-      <div
-        className={`wp-overlay ${closing ? "wp-overlay--out" : "wp-overlay--in"}`}
-        onClick={handleClose}
-        aria-modal="true"
-        role="dialog"
+      <aside
+        className={`wp-notice ${closing ? "wp-notice--out" : "wp-notice--in"}`}
         aria-label="Welcome to BCC"
       >
         <div
           className={`wp-popup ${closing ? "wp-popup--out" : "wp-popup--in"}`}
-          onClick={(e) => e.stopPropagation()}
         >
-          {/* ─── Particles ─────────────────────────────────────────────────── */}
-          {[15, 28, 45, 60, 75, 88].map((left, i) => (
-            <span
-              key={i}
-              className="wp-particle"
-              style={{
-                left: `${left}%`,
-                animationDuration: `${3.5 + i * 0.6}s`,
-                animationDelay: `${i * 0.4}s`,
-                width: i % 2 === 0 ? "4px" : "3px",
-                height: i % 2 === 0 ? "4px" : "3px",
-              }}
-            />
-          ))}
-
           {/* Top glow */}
           <div className="wp-top-glow" aria-hidden="true" />
 
@@ -108,154 +74,66 @@ export default function WelcomePopup() {
 
           {/* Header */}
           <div className="wp-header">
-            <div className="wp-logo-ring">
-              <svg
-                className="wp-logo-svg"
-                viewBox="0 0 72 72"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="36" cy="36" r="34"
-                  stroke="rgba(234,163,32,0.2)"
-                  strokeWidth="1"
-                  strokeDasharray="4 4"
-                />
-                <circle
-                  cx="36" cy="36" r="34"
-                  stroke="rgba(234,163,32,0.7)"
-                  strokeWidth="1.5"
-                  strokeDasharray="12 200"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <div className="wp-logo-inner">
-                <img src={logo} alt="BCC Logo" />
-              </div>
-            </div>
-
-            <p className="wp-eyebrow">— Welcome to —</p>
-            <h2 className="wp-title">
-              Building Creators<br />And Consulting
-            </h2>
-            <p className="wp-sub">Bilaspur, Rampur, Uttar Pradesh · Est. 2017</p>
-          </div>
-
-          {/* Divider */}
-          <div className="wp-divider" aria-hidden="true">
-            <div className="wp-divider-line" />
-            <div className="wp-divider-diamond" />
-            <div className="wp-divider-line" />
+            <p className="wp-eyebrow">Welcome to BCC</p>
+            <h2 className="wp-title">Ready for your next project?</h2>
           </div>
 
           {/* Body */}
           <div className="wp-body">
             <p className="wp-message">
-              Aapka haardik swagat hai!<br />
-              Hum <strong>quality, safety aur professionalism</strong> ke saath
-              aapke sapno ko haqeeqat mein badalne ke liye yahan hain.
+              See how BCC turns plans into lasting projects with
+              <strong> confidence</strong>.
             </p>
 
-            <div className="wp-stats">
-              {[
-                { num: "9+", label: "Years" },
-                { num: "1200+", label: "Projects" },
-                { num: "100%", label: "Quality" },
-              ].map((s) => (
-                <div key={s.label} className="wp-stat">
-                  <div className="wp-stat-num">{s.num}</div>
-                  <div className="wp-stat-lbl">{s.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <button className="wp-cta" onClick={handleClose}>
-              Explore Our Work →
-            </button>
-            <button className="wp-skip" onClick={handleClose}>
-              Skip for now
-            </button>
+            <Link className="wp-cta" to="/projects">
+              Explore Projects →
+            </Link>
           </div>
-
-          {/* Animated gold bar */}
           <div className="wp-footer-bar" aria-hidden="true" />
         </div>
-      </div>
+      </aside>
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
-        /* ─── Overlay ─── */
-        .wp-overlay {
+        .wp-notice {
           position: fixed;
-          inset: 0;
-          background: rgba(0, 0, 0, 0.72);
-          backdrop-filter: blur(6px);
-          -webkit-backdrop-filter: blur(6px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          right: 88px;
+          bottom: 24px;
           z-index: 9999;
-          padding: 16px;
-          transition: opacity 0.4s ease;
+          width: min(390px, calc(100vw - 32px));
+          pointer-events: none;
         }
 
-        .wp-overlay--in  { animation: wp-overlay-in 0.4s ease forwards; }
-        .wp-overlay--out { animation: wp-overlay-in 0.4s ease reverse forwards; }
+        .wp-notice--in { animation: wp-notice-in 0.3s ease both; }
+        .wp-notice--out { animation: wp-notice-in 0.3s ease reverse both; }
 
-        @keyframes wp-overlay-in {
-          from { opacity: 0; }
-          to   { opacity: 1; }
+        @keyframes wp-notice-in {
+          from { opacity: 0; transform: translateY(12px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
 
         /* ─── Popup card ─── */
         .wp-popup {
           position: relative;
           width: 100%;
-          max-width: 420px;
+          pointer-events: auto;
           background: linear-gradient(145deg, #0d1629 0%, #111827 60%, #0d1629 100%);
-          border-radius: 24px;
+          border-radius: 18px;
           border: 1px solid rgba(234, 163, 32, 0.22);
           overflow: hidden;
           box-shadow:
             0 0 0 1px rgba(234,163,32,0.07),
-            0 40px 80px rgba(0,0,0,0.7),
+            0 18px 48px rgba(0,0,0,0.25),
             0 0 60px rgba(234,163,32,0.04) inset;
         }
 
-        .wp-popup--in {
-          animation: wp-popup-in 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-
-        .wp-popup--out {
-          animation: wp-popup-out 0.4s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-        }
+        .wp-popup--in { animation: wp-popup-in 0.3s ease both; }
+        .wp-popup--out { animation: wp-popup-in 0.3s ease reverse both; }
 
         @keyframes wp-popup-in {
-          from { opacity: 0; transform: scale(0.62) translateY(40px); }
-          to   { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        @keyframes wp-popup-out {
-          from { opacity: 1; transform: scale(1) translateY(0); }
-          to   { opacity: 0; transform: scale(0.88) translateY(24px); }
-        }
-
-        /* ─── Particles ─── */
-        .wp-particle {
-          position: absolute;
-          bottom: 0;
-          border-radius: 50%;
-          background: rgba(234,163,32,0.55);
-          pointer-events: none;
-          animation: wp-float linear infinite;
-        }
-
-        @keyframes wp-float {
-          0%   { transform: translateY(0) scale(0);   opacity: 0; }
-          10%  { opacity: 1; }
-          90%  { opacity: 0.5; }
-          100% { transform: translateY(-460px) scale(1.2); opacity: 0; }
+          from { opacity: 0; transform: translateY(8px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
 
         /* ─── Top glow ─── */
@@ -294,47 +172,10 @@ export default function WelcomePopup() {
 
         /* ─── Header ─── */
         .wp-header {
-          padding: 36px 32px 0;
-          text-align: center;
+          padding: 22px 52px 0 22px;
+          text-align: left;
           position: relative;
           z-index: 1;
-        }
-
-        .wp-logo-ring {
-          width: 72px; height: 72px;
-          position: relative;
-          margin: 0 auto 18px;
-        }
-
-        .wp-logo-svg {
-          position: absolute;
-          inset: 0;
-          width: 100%; height: 100%;
-          animation: wp-spin 4s linear infinite;
-        }
-
-        @keyframes wp-spin {
-          0%   { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-
-        .wp-logo-inner {
-          position: absolute;
-          inset: 10px;
-          border-radius: 50%;
-          background: transparent;
-          box-shadow: none;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          overflow: hidden;
-        }
-
-        .wp-logo-inner img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 50%;
         }
 
         .wp-eyebrow {
@@ -343,27 +184,17 @@ export default function WelcomePopup() {
           letter-spacing: 0.2em;
           text-transform: uppercase;
           color: #eaa320;
-          margin: 0 0 10px;
+          margin: 0 0 8px;
           animation: wp-fade-up 0.5s 0.5s both;
         }
 
         .wp-title {
           font-family: 'Playfair Display', serif;
-          font-size: 26px; font-weight: 700;
+          font-size: 20px; font-weight: 700;
           color: #ffffff;
           line-height: 1.25;
-          margin: 0 0 6px;
+          margin: 0 0 14px;
           animation: wp-fade-up 0.5s 0.65s both;
-        }
-
-        .wp-sub {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 11px; font-weight: 500;
-          color: #eaa320;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          margin: 0 0 22px;
-          animation: wp-fade-up 0.5s 0.75s both;
         }
 
         @keyframes wp-fade-up {
@@ -371,38 +202,10 @@ export default function WelcomePopup() {
           to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* ─── Divider ─── */
-        .wp-divider {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 0 32px;
-          margin-bottom: 22px;
-          animation: wp-fade-up 0.5s 0.85s both;
-          position: relative; z-index: 1;
-        }
-
-        .wp-divider-line {
-          flex: 1; height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(234,163,32,0.3), transparent);
-        }
-
-        .wp-divider-diamond {
-          width: 6px; height: 6px;
-          background: #eaa320;
-          transform: rotate(45deg);
-          animation: wp-diamond-pulse 1.6s ease-in-out infinite;
-        }
-
-        @keyframes wp-diamond-pulse {
-          0%, 100% { box-shadow: 0 0 5px rgba(234,163,32,0.5); transform: rotate(45deg) scale(1); }
-          50%       { box-shadow: 0 0 14px rgba(234,163,32,0.9); transform: rotate(45deg) scale(1.4); }
-        }
-
         /* ─── Body ─── */
         .wp-body {
-          padding: 0 32px 30px;
-          text-align: center;
+          padding: 0 22px 18px;
+          text-align: left;
           position: relative; z-index: 1;
           animation: wp-fade-up 0.5s 0.9s both;
         }
@@ -412,7 +215,7 @@ export default function WelcomePopup() {
           font-size: 13.5px; font-weight: 300;
           line-height: 1.78;
           color: #6a7e94;
-          margin: 0 0 22px;
+          margin: 0 0 14px;
         }
 
         .wp-message strong {
@@ -420,45 +223,13 @@ export default function WelcomePopup() {
           font-weight: 500;
         }
 
-        /* ─── Stats ─── */
-        .wp-stats {
-          display: flex;
-          border: 1px solid rgba(234,163,32,0.12);
-          border-radius: 14px;
-          overflow: hidden;
-          margin-bottom: 24px;
-        }
-
-        .wp-stat {
-          flex: 1;
-          padding: 14px 8px;
-          border-right: 1px solid rgba(234,163,32,0.1);
-          text-align: center;
-        }
-
-        .wp-stat:last-child { border-right: none; }
-
-        .wp-stat-num {
-          font-family: 'Playfair Display', serif;
-          font-size: 21px; font-weight: 700;
-          color: #eaa320;
-          line-height: 1;
-          margin-bottom: 4px;
-        }
-
-        .wp-stat-lbl {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 9.5px; font-weight: 500;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: #384858;
-        }
-
         /* ─── CTA Button ─── */
         .wp-cta {
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           width: 100%;
-          padding: 15px 24px;
+          padding: 13px 20px;
           background: linear-gradient(135deg, #c8922a 0%, #eaa320 50%, #f5c842 100%);
           border: none;
           border-radius: 12px;
@@ -467,10 +238,9 @@ export default function WelcomePopup() {
           letter-spacing: 0.09em;
           text-transform: uppercase;
           color: #0a0f1e;
-          cursor: pointer;
           position: relative;
           overflow: hidden;
-          margin-bottom: 12px;
+          margin-bottom: 4px;
           box-shadow: 0 6px 24px rgba(234,163,32,0.25);
           transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
@@ -492,29 +262,12 @@ export default function WelcomePopup() {
         .wp-cta:hover {
           transform: translateY(-2px);
           box-shadow: 0 10px 32px rgba(234,163,32,0.38);
+          color: #0a0f1e;
         }
 
         .wp-cta:active {
           transform: translateY(0);
         }
-
-        /* ─── Skip ─── */
-        .wp-skip {
-          display: block;
-          width: 100%;
-          background: none;
-          border: none;
-          font-family: 'DM Sans', sans-serif;
-          font-size: 11px; font-weight: 500;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #384858;
-          cursor: pointer;
-          transition: color 0.2s;
-          padding: 4px 0;
-        }
-
-        .wp-skip:hover { color: #6a8099; }
 
         /* ─── Animated gold footer bar ─── */
         .wp-footer-bar {
@@ -531,10 +284,27 @@ export default function WelcomePopup() {
 
         /* ─── Responsive ─── */
         @media (max-width: 480px) {
-          .wp-header { padding: 28px 22px 0; }
-          .wp-body { padding: 0 22px 24px; }
-          .wp-divider { padding: 0 22px; }
-          .wp-title { font-size: 22px; }
+          .wp-notice {
+            right: 88px;
+            bottom: 16px;
+            width: min(340px, calc(100vw - 104px));
+          }
+          .wp-popup { max-width: none; }
+          .wp-header { padding: 18px 48px 0 18px; }
+          .wp-eyebrow { margin-bottom: 6px; }
+          .wp-title { font-size: 17px; margin-bottom: 10px; }
+          .wp-body { padding: 0 18px 14px; }
+          .wp-message { font-size: 12px; line-height: 1.55; margin-bottom: 10px; }
+          .wp-cta { min-height: 44px; margin-bottom: 4px; }
+        }
+
+        @media (max-width: 359px) {
+          .wp-notice {
+            left: 16px;
+            right: 16px;
+            bottom: 88px;
+            width: auto;
+          }
         }
       `}</style>
     </>

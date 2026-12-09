@@ -84,13 +84,13 @@ export default function ServicesHero({ totalServices = 14 }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'rgba(59,130,246,0.2)',
-                border: '1px solid rgba(59,130,246,0.5)',
+                background: 'rgba(201,168,76,0.18)',
+                border: '1px solid rgba(201,168,76,0.48)',
                 borderRadius: '40px',
                 padding: '6px 16px',
                 fontSize: '0.75rem',
                 letterSpacing: '1px',
-                color: '#a5c9ff',
+                color: '#f2dda0',
                 marginBottom: '1rem',
               }}
             >
@@ -106,7 +106,7 @@ export default function ServicesHero({ totalServices = 14 }) {
             style={{
               fontSize: 'clamp(2rem, 5vw, 3.5rem)',
               fontWeight: 800,
-              background: 'linear-gradient(135deg, #ffffff, #c7d2fe)',
+              background: 'linear-gradient(135deg, #ffffff, #f2dda0)',
               backgroundClip: 'text',
               WebkitBackgroundClip: 'text',
               color: 'transparent',
@@ -148,19 +148,19 @@ export default function ServicesHero({ totalServices = 14 }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'linear-gradient(105deg, #2563eb, #1e3a8a)',
+                background: 'linear-gradient(105deg, #c9a84c, #e2c06a)',
                 border: 'none',
                 borderRadius: '50px',
                 padding: '10px 28px',
-                color: 'white',
+                color: '#111e47',
                 fontWeight: 600,
                 textDecoration: 'none',
-                boxShadow: '0 8px 20px -6px rgba(37,99,235,0.5)',
+                boxShadow: '0 8px 20px -6px rgba(201,168,76,0.42)',
                 transition: 'all 0.25s',
               }}
               onMouseEnter={(e) => {
                 e.target.style.transform = 'translateY(-3px)';
-                e.target.style.boxShadow = '0 14px 28px -8px rgba(37,99,235,0.7)';
+                e.target.style.boxShadow = '0 14px 28px -8px rgba(201,168,76,0.55)';
               }}
               onMouseLeave={(e) => {
                 e.target.style.transform = 'translateY(0)';
@@ -208,14 +208,14 @@ export default function ServicesHero({ totalServices = 14 }) {
               <span
                 key={idx}
                 style={{
-                  background: 'rgba(59,130,246,0.12)',
+                  background: 'rgba(201,168,76,0.12)',
                   backdropFilter: 'blur(4px)',
-                  border: '1px solid rgba(59,130,246,0.4)',
+                  border: '1px solid rgba(201,168,76,0.4)',
                   borderRadius: '40px',
                   padding: '5px 14px',
                   fontSize: '0.75rem',
                   fontWeight: 500,
-                  color: '#c7dafe',
+                  color: '#f2dda0',
                 }}
               >
                 {badge}
@@ -232,7 +232,7 @@ export default function ServicesHero({ totalServices = 14 }) {
           >
             {stats.map((stat, idx) => (
               <div key={idx} style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 700, color: '#60a5fa' }}>
+                <div style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 700, color: '#e2c06a' }}>
                   {stat.value}
                 </div>
                 <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem' }}>{stat.label}</div>
